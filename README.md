@@ -100,6 +100,16 @@ images/
 2. Hostinger deploy'ib automaatselt GitHubist (kui webhook on seadistatud).
 3. Kontrolli live leht: https://www.lasila.ee
 
+### Cloudflare Pages (kolimine käib, detsember 2026)
+
+Sait kolib Hostingerist Cloudflare Pages'i. Seni, kuni domeen pole üle viidud, töötab live leht Hostingeris edasi.
+
+- Build command: `bash scripts/build-pages.sh`
+- Build output directory: `dist`
+- `main` = toodang, iga teine haru saab automaatse eelvaate URL-i (`<haru>.<projekt>.pages.dev`).
+- `scripts/build-pages.sh` kopeerib avaliku saidi kausta `dist/` ja jätab välja `docs/`, `tests/`, `scripts/`, README, ROADMAP ja punktiga algavad failid.
+- Cache-päised on failis `_headers` (Cloudflare'i vaste `.htaccess`'ile). Uus avalik ülemkaust lisandub automaatselt, arendusele mõeldud kaust tuleb lisada skripti välistuste hulka.
+
 ## Kohalik testimine
 
 Ava `index.html` brauseris või kasuta lihtsat staatilist serverit:
