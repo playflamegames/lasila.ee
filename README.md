@@ -4,7 +4,7 @@ Lasila küla kogukonnaportaali avaleht, mis tutvustab MTÜ Lasila Küla tegevust
 
 Tuleviku plaanid (sh automaatne sündmuste vahetus avalehel) on kirjas failis [ROADMAP.md](ROADMAP.md).
 
-Ürituste kalender: `/kalender/`. Tulevased plaanid on eespool ja möödunud kuupäevad eraldi allosas. Sügisüritus on säilitatud 17.10.2026 varasema plaanina, tegelikku toimumist kinnitamata. Sügisüritus ja talvepidu on märgitud MTÜ siseüritustena; kevadmatk on kogukonna üritus. Kalendri stiilid: `css/kalender-20260907.css`.
+Ürituste kalender: `/kalender/`. **Kalendri sündmused on failis `data/sundmused.json`** (seda muudab haldusplatvorm haldus.hansaweb.ee). Build (`scripts/render-kalender.mjs`) ehitab sellest kalendri lehe osa märgendite `SUNDMUSED:START/END` vahel; nädalapäevad arvutatakse kuupäevast. Ära muuda seda osa `kalender/index.html` failis käsitsi, muuda JSON-faili. Kohalikult: `node scripts/render-kalender.mjs`. Tulevased plaanid on eespool ja möödunud kuupäevad eraldi allosas. Sügisüritus on säilitatud 17.10.2026 varasema plaanina, tegelikku toimumist kinnitamata. Sügisüritus ja talvepidu on märgitud MTÜ siseüritustena; kevadmatk on kogukonna üritus. Kalendri stiilid: `css/kalender-20260907.css`.
 
 ## Valmis funktsioonid (MVP)
 

@@ -1,0 +1,58 @@
+{
+  "markus": "MTÜ Lasila Küla ürituste kalender. Seda faili muudab haldusplatvorm; kalendri leht /kalender/ ehitatakse sellest automaatselt.",
+  "allikas": "Kalender põhineb 28.08.2026 üldkoosoleku plaanidel. Leht korrastatud 28.10.2026. Talvepidu on kavandatud jaanuarisse 2027; täpne aeg selgub.",
+  "sundmused": [
+    {
+      "pealkiri": "Talvepidu",
+      "jaotis": "tulevane",
+      "kuupaev": "2027-01",
+      "aja_markus": "Kuupäev lahtine",
+      "silt": "MTÜ siseüritus",
+      "kirjeldus": "Plaanis on pidulik pidu Lasila mõisas.",
+      "olek": "Esialgne plaan"
+    },
+    {
+      "pealkiri": "Kevadmatk",
+      "jaotis": "tulevane",
+      "kuupaev": "2027-04-03",
+      "kuupaev_lopp": "2027-04-04",
+      "aja_markus": "Nädalavahetus",
+      "kirjeldus": "Kogukonna üritus, kuhu on oodatud ka teised. Aprilli esimene nädalavahetus; matka täpne päev selgub.",
+      "olek": "Päev täpsustub"
+    },
+    {
+      "pealkiri": "Lasila Jaanid",
+      "jaotis": "tulevane",
+      "kuupaev": "2027-06-19",
+      "kirjeldus": "Täpsem info lisandub.",
+      "olek": "Kuupäev: 19.06.2027"
+    },
+    {
+      "pealkiri": "Teeme Ära talgupäev",
+      "jaotis": "lahtine",
+      "kirjeldus": "Aeg ja täpsem info lisanduvad."
+    },
+    {
+      "pealkiri": "Vastlapäev",
+      "jaotis": "lahtine",
+      "kirjeldus": "Korraldamine sõltub sobivatest ilmaoludest."
+    },
+    {
+      "pealkiri": "Lasila Bürger 2026",
+      "jaotis": "moodunud",
+      "kuupaev": "2026-09-19",
+      "silt": "Toimus",
+      "kirjeldus": "Kauboi stiilis burgerikohvik · Maal elamise päev",
+      "olek": "Kuupäev: 19.09.2026",
+      "link": { "url": "../toimunud-sundmused/lasila-burger-2026/", "tekst": "Vaata kokkuvõtet →" }
+    },
+    {
+      "pealkiri": "Sügisüritus",
+      "jaotis": "moodunud",
+      "kuupaev": "2026-10-17",
+      "silt": "MTÜ siseüritus",
+      "kirjeldus": "MTÜ Lasila Küla siseüritus oli kavandatud 17. oktoobriks 2026.",
+      "olek": "Varasem plaan · 17.10.2026"
+    }
+  ]
+}
