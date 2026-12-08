@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Ehitab kalendri lehe sündmuste osa failist data/sundmused.json.
-// Kasutus: node scripts/render-kalender.mjs [kalender/index.html]
-// Asendab sisu märgendite <!-- SUNDMUSED:START --> ja <!-- SUNDMUSED:END --> vahel.
+// Ehitab kalendri lehe sündmuste osa ja avalehe „Tulemas“ kasti failist data/sundmused.json.
+// Kasutus: node scripts/render-kalender.mjs [kalender/index.html] [index.html]
+// Asendab sisu märgendite <!-- SUNDMUSED:START/END --> (kalender) ja <!-- TULEMAS:START/END --> (avaleht) vahel.
 // Nädalapäevad arvutatakse kuupäevast, et need ei saaks valeks minna.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const target = process.argv[2] ?? join(root, 'kalender/index.html');
+const homeTarget = process.argv[3] ?? null;
 const data = JSON.parse(readFileSync(join(root, 'data/sundmused.json'), 'utf8'));
 
 const KUUD = ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'];
@@ -67,6 +68,7 @@ function card(e, i) {
     e.pilt ? `<img class="cal-img" src="${esc(fileUrl(e.pilt.fail, where))}" alt="${esc(e.pilt.kirjeldus || e.pealkiri)}" loading="lazy">` : '',
     e.silt ? `<span class="cal-badge">${esc(e.silt)}</span>` : '',
     `<h3>${esc(e.pealkiri)}</h3>`,
+    e.kell || e.koht ? `<p class="cal-meta">${esc([e.kell ? `kell ${e.kell}` : '', e.koht].filter(Boolean).join(' · '))}</p>` : '',
     e.kirjeldus ? `<p>${esc(e.kirjeldus)}</p>` : '',
     e.olek ? `<p class="cal-status">${esc(e.olek)}</p>` : '',
     e.link?.url ? `<a class="cal-link" href="${esc(e.link.url)}">${esc(e.link.tekst || 'Loe lähemalt →')}</a>` : '',
@@ -102,12 +104,56 @@ if (past.length) out.push(`    <section class="cal-season"><h2>Möödunud kuupä
 out.push(`    <p><a class="cal-link" href="../toimunud-sundmused/">Möödunud sündmuste teated ja galeriid →</a></p>`);
 out.push(`    <p class="cal-source">${esc(data.allikas ?? '')} Küsimused: <a href="mailto:lasilakyla@gmail.com">lasilakyla@gmail.com</a>.</p>`);
 
-const html = readFileSync(target, 'utf8');
-const START = '<!-- SUNDMUSED:START -->';
-const END = '<!-- SUNDMUSED:END -->';
-const s = html.indexOf(START);
-const e = html.indexOf(END);
-if (s < 0 || e < s) fail(`${target}: märgendid ${START} ja ${END} puuduvad`);
-const next = `${html.slice(0, s + START.length)}\n${out.join('\n')}\n    ${html.slice(e)}`;
-writeFileSync(target, next);
+function replaceBetween(file, start, end, content) {
+  const html = readFileSync(file, 'utf8');
+  const s = html.indexOf(start);
+  const e = html.indexOf(end);
+  if (s < 0 || e < s) fail(`${file}: märgendid ${start} ja ${end} puuduvad`);
+  writeFileSync(file, `${html.slice(0, s + start.length)}\n${content}\n    ${html.slice(e)}`);
+}
+
+replaceBetween(target, '<!-- SUNDMUSED:START -->', '<!-- SUNDMUSED:END -->', out.join('\n'));
 console.log(`kalender: ${events.length} sündmust → ${target}`);
+
+// ---------- Avalehe „Tulemas“: esile tõstetud (avalehel: true) ja siis järgmised tulevased, kokku kuni 3 ----------
+if (homeTarget) {
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = future.filter(([e]) => e.kuupaev.length === 7 ? e.kuupaev >= today.slice(0, 7) : (e.kuupaev_lopp ?? e.kuupaev) >= today);
+  const featured = upcoming.filter(([e]) => e.avalehel === true);
+  const rest = upcoming.filter(([e]) => e.avalehel !== true);
+  const chosen = [...featured, ...rest].slice(0, 3);
+  const dateText = (e, where) => {
+    const a = parseDate(e.kuupaev, where);
+    if (a.d === null) return `${KUUD[a.mo - 1]} ${a.y}${e.aja_markus ? ` · ${e.aja_markus}` : ''}`;
+    if (e.kuupaev_lopp) return `${a.d}.–${parseDate(e.kuupaev_lopp, where).d}. ${KUUD[a.mo - 1]} ${a.y}`;
+    return `${PAEVAD[a.wd]}, ${a.d}. ${KUUD[a.mo - 1]} ${a.y}${e.kell ? ` kell ${e.kell}` : ''}`;
+  };
+  const homeCard = ([e, i]) => {
+    const where = `sündmus ${i + 1} (${e.pealkiri})`;
+    return [
+      `        <article class="upcoming-card reveal${e.avalehel === true ? ' upcoming-card--featured' : ''}">`,
+      e.pilt ? `          <img class="upcoming-card__img" src="${esc(fileUrl(e.pilt.fail, where))}" alt="${esc(e.pilt.kirjeldus || e.pealkiri)}" loading="lazy">` : '',
+      `          <div class="upcoming-card__body">`,
+      `            <p class="upcoming-card__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${esc(dateText(e, where))}</p>`,
+      `            <h3>${esc(e.pealkiri)}</h3>`,
+      e.koht ? `            <p class="upcoming-card__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(e.koht)}</p>` : '',
+      e.kirjeldus ? `            <p>${esc(e.kirjeldus)}</p>` : '',
+      `          </div>`,
+      `        </article>`,
+    ].filter(Boolean).join('\n');
+  };
+  const home = chosen.length
+    ? [
+        `  <section class="section section--upcoming" id="tulemas">`,
+        `    <div class="wrap">`,
+        `      <div class="upcoming__head reveal"><div><span class="eyebrow">Tulemas</span><h2 class="section__title">Järgmised sündmused</h2></div><a href="kalender/" class="tl-link">Kõik sündmused kalendris <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>`,
+        `      <div class="upcoming-grid${featured.length && chosen.length > 1 ? ' upcoming-grid--featured' : ''}">`,
+        ...chosen.map(homeCard),
+        `      </div>`,
+        `    </div>`,
+        `  </section>`,
+      ].join('\n')
+    : '';
+  replaceBetween(homeTarget, '<!-- TULEMAS:START -->', '<!-- TULEMAS:END -->', home);
+  console.log(`avaleht: ${chosen.length} tulevast sündmust → ${homeTarget}`);
+}

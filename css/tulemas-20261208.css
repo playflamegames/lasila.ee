@@ -1,0 +1,20 @@
+/* Avalehe „Tulemas“ kast: ehitatakse kalendri andmetest (data/sundmused.json). */
+.section--upcoming { padding: 64px 0 24px; background: var(--kreem); }
+.upcoming__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.upcoming__head .section__title { margin-bottom: 0; }
+.upcoming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.upcoming-card { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .05); box-shadow: var(--vari); }
+.upcoming-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--kreem-2); }
+.upcoming-card__body { padding: 22px 24px 26px; }
+.upcoming-card__date { color: var(--tuli); font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+.upcoming-card h3 { font-size: 1.35rem; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+.upcoming-card__place { font-weight: 600; margin-bottom: 6px; }
+.upcoming-card p:not(.upcoming-card__date):not(.upcoming-card__place) { color: var(--tekst-hele); }
+.upcoming-card--featured { border: 2px solid var(--tuli-hele); }
+@media (min-width: 900px) {
+  .upcoming-grid--featured { grid-template-columns: repeat(2, 1fr); }
+  .upcoming-grid--featured .upcoming-card--featured:first-child { grid-column: 1 / -1; flex-direction: row; }
+  .upcoming-grid--featured .upcoming-card--featured:first-child .upcoming-card__img { width: 48%; aspect-ratio: auto; min-height: 280px; }
+  .upcoming-grid--featured .upcoming-card--featured:first-child .upcoming-card__body { padding: 30px 32px; align-self: center; }
+  .upcoming-grid--featured .upcoming-card--featured:first-child h3 { font-size: 1.7rem; }
+}
