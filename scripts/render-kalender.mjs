@@ -35,6 +35,14 @@ function parseDate(s, where) {
   return { y, mo, d: null, wd: null };
 }
 
+// Pildid ja failid lisab haldusplatvorm kausta failid/. Lubame ainult neid ja https-aadresse.
+function fileUrl(url, where) {
+  if (typeof url !== 'string' || !(/^\/failid\/[\w./-]+$/.test(url) && !url.includes('..')) && !/^https:\/\//.test(url)) {
+    fail(`${where}: faili aadress peab algama /failid/ või https://, saadi "${url}"`);
+  }
+  return url;
+}
+
 function dateBlock(e, where) {
   const a = parseDate(e.kuupaev, where);
   if (a.d === null) {
@@ -56,11 +64,15 @@ function card(e, i) {
   if (!e.pealkiri) fail(`${where}: pealkiri puudub`);
   if (!e.kuupaev) fail(`${where}: kuupaev puudub (kuupäevata sündmusel peab jaotis olema "lahtine")`);
   const body = [
+    e.pilt ? `<img class="cal-img" src="${esc(fileUrl(e.pilt.fail, where))}" alt="${esc(e.pilt.kirjeldus || e.pealkiri)}" loading="lazy">` : '',
     e.silt ? `<span class="cal-badge">${esc(e.silt)}</span>` : '',
     `<h3>${esc(e.pealkiri)}</h3>`,
     e.kirjeldus ? `<p>${esc(e.kirjeldus)}</p>` : '',
     e.olek ? `<p class="cal-status">${esc(e.olek)}</p>` : '',
     e.link?.url ? `<a class="cal-link" href="${esc(e.link.url)}">${esc(e.link.tekst || 'Loe lähemalt →')}</a>` : '',
+    ...(Array.isArray(e.manused) ? e.manused : []).map(
+      (m) => `<a class="cal-link cal-file" href="${esc(fileUrl(m.fail, where))}" target="_blank" rel="noopener">${esc(m.tekst || 'Ava fail')}</a>`,
+    ),
   ].join('');
   return `      <article class="cal-card"><div class="cal-date">${dateBlock(e, where)}</div><div class="cal-body">${body}</div></article>`;
 }
