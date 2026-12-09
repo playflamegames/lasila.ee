@@ -115,14 +115,19 @@ function replaceBetween(file, start, end, content) {
 replaceBetween(target, '<!-- SUNDMUSED:START -->', '<!-- SUNDMUSED:END -->', out.join('\n'));
 console.log(`kalender: ${events.length} sündmust → ${target}`);
 
-// ---------- Avalehe „Tulemas“: esile tõstetud (avalehel: true) ja siis järgmised tulevased, kokku kuni 3 ----------
+// ---------- Avalehe „Tulemas“: suurelt viimati lisatud sündmus, kõrval kuni 2 järgmist tulevast ----------
+// Viimati lisatud = suurim "lisatud" kuupäev (AAAA-KK-PP); kui seda pole kellelgi, siis viimane tulevane loendis.
 if (homeTarget) {
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = future.filter(([e]) => e.kuupaev.length === 7 ? e.kuupaev >= today.slice(0, 7) : (e.kuupaev_lopp ?? e.kuupaev) >= today);
-  const featured = upcoming.filter(([e]) => e.avalehel === true);
-  const rest = upcoming.filter(([e]) => e.avalehel !== true);
-  const chosen = [...featured, ...rest].slice(0, 3);
+  const notPast = indexed.filter(([e]) => e.jaotis === 'lahtine' || upcoming.some(([u]) => u === e));
+  const stamped = notPast.filter(([e]) => /^\d{4}-\d{2}-\d{2}$/.test(e.lisatud ?? ''));
+  const latest = stamped.length
+    ? stamped.reduce((best, cur) => (cur[0].lisatud > best[0].lisatud || (cur[0].lisatud === best[0].lisatud && cur[1] > best[1]) ? cur : best))
+    : [...upcoming].sort((a, b) => a[1] - b[1]).pop();
+  const chosen = [...(latest ? [latest] : []), ...upcoming.filter((x) => x !== latest).slice(0, 2)];
   const dateText = (e, where) => {
+    if (!e.kuupaev) return e.aja_markus || 'Kuupäev selgub';
     const a = parseDate(e.kuupaev, where);
     if (a.d === null) return `${KUUD[a.mo - 1]} ${a.y}${e.aja_markus ? ` · ${e.aja_markus}` : ''}`;
     if (e.kuupaev_lopp) return `${a.d}.–${parseDate(e.kuupaev_lopp, where).d}. ${KUUD[a.mo - 1]} ${a.y}`;
@@ -130,10 +135,12 @@ if (homeTarget) {
   };
   const homeCard = ([e, i]) => {
     const where = `sündmus ${i + 1} (${e.pealkiri})`;
+    const isLatest = latest && latest[1] === i;
     return [
-      `        <article class="upcoming-card reveal${e.avalehel === true ? ' upcoming-card--featured' : ''}">`,
+      `        <article class="upcoming-card reveal${isLatest ? ' upcoming-card--featured' : ''}">`,
       e.pilt ? `          <img class="upcoming-card__img" src="${esc(fileUrl(e.pilt.fail, where))}" alt="${esc(e.pilt.kirjeldus || e.pealkiri)}" loading="lazy">` : '',
       `          <div class="upcoming-card__body">`,
+      isLatest ? `            <span class="upcoming-card__new">Viimati lisatud</span>` : '',
       `            <p class="upcoming-card__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${esc(dateText(e, where))}</p>`,
       `            <h3>${esc(e.pealkiri)}</h3>`,
       e.koht ? `            <p class="upcoming-card__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(e.koht)}</p>` : '',
@@ -147,7 +154,7 @@ if (homeTarget) {
         `  <section class="section section--upcoming" id="tulemas">`,
         `    <div class="wrap">`,
         `      <div class="upcoming__head reveal"><div><span class="eyebrow">Tulemas</span><h2 class="section__title">Järgmised sündmused</h2></div><a href="kalender/" class="tl-link">Kõik sündmused kalendris <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>`,
-        `      <div class="upcoming-grid${featured.length && chosen.length > 1 ? ' upcoming-grid--featured' : ''}">`,
+        `      <div class="upcoming-grid${latest && chosen.length > 1 ? ' upcoming-grid--featured' : ''}">`,
         ...chosen.map(homeCard),
         `      </div>`,
         `    </div>`,
@@ -155,5 +162,5 @@ if (homeTarget) {
       ].join('\n')
     : '';
   replaceBetween(homeTarget, '<!-- TULEMAS:START -->', '<!-- TULEMAS:END -->', home);
-  console.log(`avaleht: ${chosen.length} tulevast sündmust → ${homeTarget}`);
+  console.log(`avaleht: viimati lisatud „${latest?.[0].pealkiri ?? '-'}“ + ${chosen.length - (latest ? 1 : 0)} järgmist → ${homeTarget}`);
 }

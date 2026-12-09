@@ -18,3 +18,4 @@
   .upcoming-grid--featured .upcoming-card--featured:first-child .upcoming-card__body { padding: 30px 32px; align-self: center; }
   .upcoming-grid--featured .upcoming-card--featured:first-child h3 { font-size: 1.7rem; }
 }
+.upcoming-card__new { display: inline-block; background: var(--tuli); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
