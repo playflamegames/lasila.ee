@@ -6,7 +6,10 @@
       "pealkiri": "Lasila Sushi Battle",
       "jaotis": "tulevane",
       "kuupaev": "2026-12-12",
-      "kirjeldus": "Kell 18.00 Kuivatises. Tiimid teevad kahe tunni jooksul sushit ja rahvas valib lemmiku. Osalemisest anna teada Kristinale või Liinale.",
+      "kell": "18:00",
+      "koht": "Kuivatis",
+      "kirjeldus": "Tiimid teevad kahe tunni jooksul sushit ja rahvas valib lemmiku. Osalemisest anna teada Kristinale või Liinale.",
+      "lisatud": "2026-12-10",
       "olek": "Kuupäev: 12.12.2026",
       "pilt": { "fail": "/failid/2026/kleebitud-pilt-09-12-07-53-3qja.jpg", "kirjeldus": "Sushi Battle plakat: 12. detsember kell 18.00, MTÜ Lasila küla, Kuivatis" }
     },
