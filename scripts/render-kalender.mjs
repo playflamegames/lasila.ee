@@ -76,21 +76,32 @@ function card(e, i) {
       (m) => `<a class="cal-link cal-file" href="${esc(fileUrl(m.fail, where))}" target="_blank" rel="noopener">${esc(m.tekst || 'Ava fail')}</a>`,
     ),
   ].join('');
-  return `      <article class="cal-card"><div class="cal-date">${dateBlock(e, where)}</div><div class="cal-body">${body}</div></article>`;
+  return `      <article class="cal-card"${e.kuupaev ? ` data-end="${esc(endOf(e))}"` : ''}><div class="cal-date">${dateBlock(e, where)}</div><div class="cal-body">${body}</div></article>`;
 }
 
 const sortKey = (e) => e.kuupaev ?? '';
+// Sündmuse viimane päev (AAAA-KK-PP); ainult kuuga sündmus kestab kuu lõpuni.
+const endOf = (e) => {
+  const d = e.kuupaev_lopp ?? e.kuupaev;
+  return d.length === 7 ? `${d}-31` : d;
+};
+// Tänane kuupäev Eesti aja järgi. Läbi saanud "tulevane" sündmus läheb automaatselt möödunute alla.
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Tallinn' }).format(new Date());
+const isOver = (e) => e.jaotis === 'tulevane' && !!e.kuupaev && endOf(e) < today;
+// Sama kontroll brauseris: leht liigutab vahepeal läbi saanud sündmused ise, ka ilma uue ehituseta.
+const AUTO_ARCHIVE = `<script>(function(){var t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');var f=document.getElementById('cal-future'),p=document.getElementById('cal-past');if(!f||!p)return;var g=p.querySelector('.cal-grid'),moved=[];f.querySelectorAll('.cal-card[data-end]').forEach(function(c){if(c.getAttribute('data-end')<d)moved.push(c);});moved.forEach(function(c){g.appendChild(c);});if(moved.length)p.hidden=false;if(!f.querySelector('.cal-card'))f.hidden=true;})();</script>`;
 const events = Array.isArray(data.sundmused) ? data.sundmused : fail('"sundmused" peab olema loend');
 events.forEach((e, i) => {
   if (!['tulevane', 'lahtine', 'moodunud'].includes(e.jaotis)) fail(`sündmus ${i + 1}: jaotis peab olema tulevane, lahtine või moodunud`);
 });
 const indexed = events.map((e, i) => [e, i]);
-const pick = (j) => indexed.filter(([e]) => e.jaotis === j).sort(([a], [b]) => sortKey(a).localeCompare(sortKey(b)));
+const section = (e) => (isOver(e) ? 'moodunud' : e.jaotis);
+const pick = (j) => indexed.filter(([e]) => section(e) === j).sort(([a], [b]) => sortKey(a).localeCompare(sortKey(b)));
 const years = (list) => [...new Set(list.map(([e]) => e.kuupaev.slice(0, 4)))].join('–');
 
 const out = [];
 const future = pick('tulevane');
-if (future.length) out.push(`    <section class="cal-season"><h2>Tulevased plaanid · ${years(future)}</h2><div class="cal-grid">`, ...future.map(([e, i]) => card(e, i)), '    </div></section>');
+if (future.length) out.push(`    <section class="cal-season" id="cal-future"><h2>Tulevased plaanid · ${years(future)}</h2><div class="cal-grid">`, ...future.map(([e, i]) => card(e, i)), '    </div></section>');
 const undated = pick('lahtine');
 if (undated.length) {
   out.push(
@@ -100,7 +111,9 @@ if (undated.length) {
   );
 }
 const past = pick('moodunud');
-if (past.length) out.push(`    <section class="cal-season"><h2>Möödunud kuupäevad · ${years(past)}</h2><div class="cal-grid">`, ...past.map(([e, i]) => card(e, i)), '    </div></section>');
+// Möödunute jaotis on alati olemas (vajadusel peidetud), et brauser saaks läbi saanud sündmused sinna tõsta.
+out.push(`    <section class="cal-season" id="cal-past"${past.length ? '' : ' hidden'}><h2>Möödunud kuupäevad${past.length ? ` · ${years(past)}` : ''}</h2><div class="cal-grid">`, ...past.map(([e, i]) => card(e, i)), '    </div></section>');
+out.push(`    ${AUTO_ARCHIVE}`);
 out.push(`    <p><a class="cal-link" href="../toimunud-sundmused/">Möödunud sündmuste teated ja galeriid →</a></p>`);
 out.push(`    <p class="cal-source">${esc(data.allikas ?? '')} Küsimused: <a href="mailto:lasilakyla@gmail.com">lasilakyla@gmail.com</a>.</p>`);
 
@@ -118,7 +131,6 @@ console.log(`kalender: ${events.length} sündmust → ${target}`);
 // ---------- Avalehe „Tulemas“: suurelt viimati lisatud sündmus, kõrval kuni 2 järgmist tulevast ----------
 // Viimati lisatud = suurim "lisatud" kuupäev (AAAA-KK-PP); kui seda pole kellelgi, siis viimane tulevane loendis.
 if (homeTarget) {
-  const today = new Date().toISOString().slice(0, 10);
   const upcoming = future.filter(([e]) => e.kuupaev.length === 7 ? e.kuupaev >= today.slice(0, 7) : (e.kuupaev_lopp ?? e.kuupaev) >= today);
   const notPast = indexed.filter(([e]) => e.jaotis === 'lahtine' || upcoming.some(([u]) => u === e));
   const stamped = notPast.filter(([e]) => /^\d{4}-\d{2}-\d{2}$/.test(e.lisatud ?? ''));
