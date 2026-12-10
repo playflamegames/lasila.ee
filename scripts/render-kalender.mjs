@@ -125,7 +125,7 @@ if (homeTarget) {
   const latest = stamped.length
     ? stamped.reduce((best, cur) => (cur[0].lisatud > best[0].lisatud || (cur[0].lisatud === best[0].lisatud && cur[1] > best[1]) ? cur : best))
     : [...upcoming].sort((a, b) => a[1] - b[1]).pop();
-  const chosen = [...(latest ? [latest] : []), ...upcoming.filter((x) => x !== latest).slice(0, 2)];
+  const chosen = [...(latest ? [latest] : []), ...upcoming.filter((x) => x !== latest).slice(0, 3)];
   const dateText = (e, where) => {
     if (!e.kuupaev) return e.aja_markus || 'Kuupäev selgub';
     const a = parseDate(e.kuupaev, where);
@@ -137,7 +137,8 @@ if (homeTarget) {
     const where = `sündmus ${i + 1} (${e.pealkiri})`;
     const isLatest = latest && latest[1] === i;
     return [
-      `        <article class="upcoming-card reveal${isLatest ? ' upcoming-card--featured' : ''}">`,
+      // data-end: viimane päev; leht peidab brauseris möödunud sündmused ise, ka ilma uue ehituseta.
+      `        <article class="upcoming-card reveal${isLatest ? ' upcoming-card--featured' : ''}"${e.kuupaev ? ` data-end="${esc((e.kuupaev_lopp ?? e.kuupaev).length === 7 ? `${e.kuupaev_lopp ?? e.kuupaev}-31` : e.kuupaev_lopp ?? e.kuupaev)}"` : ''}>`,
       e.pilt ? `          <img class="upcoming-card__img" src="${esc(fileUrl(e.pilt.fail, where))}" alt="${esc(e.pilt.kirjeldus || e.pealkiri)}" loading="lazy">` : '',
       `          <div class="upcoming-card__body">`,
       isLatest ? `            <span class="upcoming-card__new">Viimati lisatud</span>` : '',
@@ -157,6 +158,9 @@ if (homeTarget) {
         `      <div class="upcoming-grid${latest && chosen.length > 1 ? ' upcoming-grid--featured' : ''}">`,
         ...chosen.map(homeCard),
         `      </div>`,
+        `      <script>(function(){var t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),g=document.currentScript.previousElementSibling,n=0;`,
+        `        g.querySelectorAll('.upcoming-card').forEach(function(c){var e=c.getAttribute('data-end');if((e&&e<d)||n>=3){c.remove();}else{n++;}});`,
+        `        if(!g.querySelector('.upcoming-card--featured')||n<2)g.classList.remove('upcoming-grid--featured');if(!n)g.closest('section').remove();})();</script>`,
         `    </div>`,
         `  </section>`,
       ].join('\n')
