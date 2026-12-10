@@ -3,6 +3,17 @@
   "allikas": "Kalender põhineb 28.08.2026 üldkoosoleku plaanidel. Leht korrastatud 28.10.2026. Talvepidu on kavandatud jaanuarisse 2027; täpne aeg selgub.",
   "sundmused": [
     {
+      "pealkiri": "Lasila Sushi Battle",
+      "jaotis": "tulevane",
+      "kuupaev": "2026-12-12",
+      "kell": "18:00",
+      "koht": "Kuivatis",
+      "kirjeldus": "Tiimid teevad kahe tunni jooksul sushit ja rahvas valib lemmiku. Osalemisest anna teada Kristinale või Liinale.",
+      "lisatud": "2026-12-10",
+      "olek": "Kuupäev: 12.12.2026",
+      "pilt": { "fail": "/failid/2026/kleebitud-pilt-09-12-07-53-3qja.jpg", "kirjeldus": "Sushi Battle plakat: 12. detsember kell 18.00, MTÜ Lasila küla, Kuivatis" }
+    },
+    {
       "pealkiri": "Talvepidu",
       "jaotis": "tulevane",
       "kuupaev": "2027-01",
