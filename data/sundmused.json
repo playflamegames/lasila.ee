@@ -4,13 +4,14 @@
   "sundmused": [
     {
       "pealkiri": "Lasila Sushi Battle",
-      "jaotis": "tulevane",
+      "jaotis": "moodunud",
       "kuupaev": "2026-12-12",
       "kell": "18:00",
       "koht": "Kuivatis",
-      "kirjeldus": "Tiimid teevad kahe tunni jooksul sushit ja rahvas valib lemmiku. Osalemisest anna teada Kristinale või Liinale.",
+      "kirjeldus": "Sushiõhtu oli kavandatud 12. detsembriks 2026 kell 18.00 Kuivatis. Algne teade ja plakat on arhiivis.",
       "lisatud": "2026-12-10",
-      "olek": "Kuupäev: 12.12.2026",
+      "olek": "Varasem plaan · 12.12.2026",
+      "link": { "url": "../toimunud-sundmused/lasila-sushi-battle-2026/", "tekst": "Vaata teadet ja plakatit →" },
       "pilt": { "fail": "/failid/2026/kleebitud-pilt-09-12-07-53-3qja.jpg", "kirjeldus": "Sushi Battle plakat: 12. detsember kell 18.00, MTÜ Lasila küla, Kuivatis" }
     },
     {
