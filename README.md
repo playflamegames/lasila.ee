@@ -6,6 +6,8 @@ Tuleviku plaanid (sh automaatne sündmuste vahetus avalehel) on kirjas failis [R
 
 Ürituste kalender: `/kalender/`. **Kalendri sündmused on failis `data/sundmused.json`** (seda muudab haldusplatvorm haldus.hansaweb.ee). Build (`scripts/render-kalender.mjs`) ehitab sellest kalendri lehe osa märgendite `SUNDMUSED:START/END` vahel; nädalapäevad arvutatakse kuupäevast. Ära muuda seda osa `kalender/index.html` failis käsitsi, muuda JSON-faili. Kohalikult: `node scripts/render-kalender.mjs`. Tulevased plaanid on eespool ja möödunud kuupäevad eraldi allosas. Sügisüritus on säilitatud 17.10.2026 varasema plaanina, tegelikku toimumist kinnitamata. Sügisüritus ja talvepidu on märgitud MTÜ siseüritustena; kevadmatk on kogukonna üritus. Kalendri stiilid: `css/kalender-20260907.css`.
 
+**Toimunud sündmused** (arhiivileht `/toimunud-sundmused/` ja avalehe „Toimunud sündmused“ nupud) ehitatakse failist `data/toimunud.json` märgendite `ARHIIV:START/END` ja `TOIMUNUD:START/END` vahele. Järjekord tuleb kuupäevast, uusim ees; avalehel 3 viimast. Kalendri sündmus, millel on pilt ja mida arhiivis pole, liigub arhiivi ja avalehele ise, kui selle päev on möödas (ka ilma uue ehituseta). Kalendri „Möödunud kuupäevad“ on samuti uusim ees. Uue alamlehega arhiivisündmuse lisamiseks lisa kirje `data/toimunud.json` faili, mitte HTML-i.
+
 ## Valmis funktsioonid (MVP)
 
 - **Hero-bänner** — kogukonna tutvustus ja CTA-nupud kalendrisse ning arhiivi
