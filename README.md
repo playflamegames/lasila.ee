@@ -13,6 +13,7 @@ Tuleviku plaanid (sh automaatne sündmuste vahetus avalehel) on kirjas failis [R
 - **Hero-bänner** — kogukonna tutvustus ja CTA-nupud kalendrisse ning arhiivi
 - **Projektid** — `/projektid/`: Lasila Kuivati lauatenniselaudade projektiteade koos rahastuse ja toetajate logodega; link avalehel, menüüdes ja jalustes
 - **Lasila Bürger 2026 alamleht** — kokkuvõte, meediakajastus ja galerii
+- **Sushi Battle 2026 alamleht** — kokkuvõte, plakat ja galerii (`images/lasila-sushi-battle-2026/`)
 - **Unustatud mõisad 2026 alamleht** — kokkuvõte ja plakat (galerii saab hiljem lisada)
 - **Lasila kogukonna sektsioon** — püsiv tutvustustekst ja foto (jääb lehele ka siis, kui üritusi pole)
 - **Toimunud sündmused** — eraldi arhiivileht sündmuste kaartidega; septembri Rein Siku kohtumise ja viktoriinisarja avaloengu teated koos algsete plakatitega on arhiivis, avalehelt eemaldatud 28.10.2026
