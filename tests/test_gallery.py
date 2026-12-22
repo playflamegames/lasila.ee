@@ -26,6 +26,10 @@ VIITNA_THUMB_DIR = ROOT / "images" / "taimetarkuste-matk-viitna-2026" / "thumb"
 BURGER_PAGE = ROOT / "toimunud-sundmused" / "lasila-burger-2026" / "index.html"
 BURGER_FULL_DIR = ROOT / "images" / "lasila-burger-2026" / "full"
 BURGER_THUMB_DIR = ROOT / "images" / "lasila-burger-2026" / "thumb"
+SUSHI_PAGE = (
+    ROOT / "toimunud-sundmused" / "lasila-sushi-battle-2026" / "index.html"
+)
+SUSHI_IMAGE_DIR = ROOT / "images" / "lasila-sushi-battle-2026"
 
 ORIGINAL_JAANITULI_FULL_PATHS = [
     "../../images/jaanituli.jpg",
@@ -433,6 +437,17 @@ class GalleryContractTests(unittest.TestCase):
             self.assertEqual(item.caption, description)
             self.assertEqual(item.alt, description)
             self.assertEqual(item.visible_caption, visible_caption)
+
+    def test_sushi_gallery_uses_every_optimized_photo_once(self):
+        html = SUSHI_PAGE.read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="gallery-item reveal"'), 10)
+        self.assertIn('data-initial-count="9"', html)
+        self.assertIn('id="lightbox"', html)
+        for size in ("full", "thumb"):
+            files = list((SUSHI_IMAGE_DIR / size).glob("*.webp"))
+            self.assertEqual(len(files), 10)
+            for file in files:
+                self.assertEqual(html.count(f"/{size}/{file.name}"), 1)
 
     def test_gallery_items_are_accessible(self):
         for gallery in (self.jaanituli, self.viitna, self.burger):
