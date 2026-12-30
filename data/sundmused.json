@@ -62,8 +62,10 @@
     },
     {
       "pealkiri": "Teeme Ära talgupäev",
-      "jaotis": "lahtine",
-      "kirjeldus": "Aeg ja täpsem info lisanduvad."
+      "jaotis": "tulevane",
+      "kuupaev": "2027-05-01",
+      "kirjeldus": "Täpsem info lisandub.",
+      "olek": "Kuupäev: 01.05.2027"
     },
     {
       "pealkiri": "Vastlapäev",
