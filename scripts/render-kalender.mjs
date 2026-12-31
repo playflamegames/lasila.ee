@@ -162,6 +162,7 @@ if (homeTarget) {
       isLatest ? `            <span class="upcoming-card__new">Viimati lisatud</span>` : '',
       `            <p class="upcoming-card__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${esc(dateText(e, where))}</p>`,
       `            <h3>${esc(e.pealkiri)}</h3>`,
+      e.silt ? `            <p class="upcoming-card__place">${esc(e.silt)}</p>` : '',
       e.koht ? `            <p class="upcoming-card__place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(e.koht)}</p>` : '',
       e.kirjeldus ? `            <p>${esc(e.kirjeldus)}</p>` : '',
       `          </div>`,
